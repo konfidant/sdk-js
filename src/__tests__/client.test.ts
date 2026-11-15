@@ -451,6 +451,40 @@ describe('listShares', () => {
 });
 
 // ---------------------------------------------------------------------------
+// me
+// ---------------------------------------------------------------------------
+
+describe('me', () => {
+  const client = new KonfidantClient({ apiKey: 'test-key' });
+  const response = {
+    organization: { id: 'org_1', name: 'Acme' },
+    api_key: {
+      name: 'Slack',
+      environment: 'live',
+      scopes: ['texts:create', 'files:create'],
+      rate_limit_per_minute: 60,
+      expires_at: null,
+    },
+    limits: { max_ttl_hours: 168, max_file_size_mb: 100 },
+  };
+
+  it('GETs /api/v1/me', async () => {
+    const calls = mockFetch(() => json(200, response));
+    const result = await client.me();
+    expect(calls[0].url).toBe('https://www.konfidant.app/api/v1/me');
+    expect(calls[0].init.method).toBe('GET');
+    expect(calls[0].init.body).toBeUndefined();
+    expect(headersOf(calls[0])).toEqual({ Authorization: 'Bearer test-key' });
+    expect(result).toEqual(response);
+  });
+
+  it('throws on 401', async () => {
+    mockFetch(() => json(401, { error: 'Invalid API key' }));
+    await expect(client.me()).rejects.toMatchObject({ status: 401, code: 'Invalid API key' });
+  });
+});
+
+// ---------------------------------------------------------------------------
 // openShare
 // ---------------------------------------------------------------------------
 

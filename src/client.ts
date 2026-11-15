@@ -19,6 +19,7 @@ import type {
   CompleteFileUploadResult,
   FileData,
   FileUpload,
+  KeyInfo,
   KonfidantClientOptions,
   ListSharesParams,
   ListSharesResponse,
@@ -256,6 +257,14 @@ export class KonfidantClient {
     if (params?.offset !== undefined) qs.set('offset', String(params.offset));
     const query = qs.toString() ? `?${qs.toString()}` : '';
     return this.request<ListSharesResponse>('GET', `/api/v1/shares${query}`);
+  }
+
+  /**
+   * Describes the API key: its organization, scopes and rate limit, and the plan's share limits. Use it to validate a
+   * key without creating a share. Needs no scope and does not count as an API share.
+   */
+  async me(): Promise<KeyInfo> {
+    return this.request<KeyInfo>('GET', '/api/v1/me');
   }
 
   /** Downloads and decrypts a share link. Equivalent to the standalone `openShare()`; the API key is not sent. */

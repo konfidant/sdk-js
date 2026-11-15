@@ -17,6 +17,7 @@ export type {
   ListSharesParams,
   Share,
   Pagination,
+  KeyInfo,
   KonfidantErrorBody,
 } from './types';
 

@@ -139,6 +139,21 @@ export interface ListSharesParams {
   offset?: number;
 }
 
+// GET /api/v1/me
+export interface KeyInfo {
+  organization: { id: string; name: string };
+  api_key: {
+    name: string;
+    environment: 'live' | 'test';
+    scopes: string[];
+    rate_limit_per_minute: number;
+    /** null if the key never expires. */
+    expires_at: string | null;
+  };
+  /** The plan's limits for new shares. `max_file_size_mb` is the largest file before encryption. */
+  limits: { max_ttl_hours: number; max_file_size_mb: number };
+}
+
 /** Error body returned by the API. */
 export interface KonfidantErrorBody {
   error: string;

@@ -196,6 +196,20 @@ const { shares, pagination } = await client.listShares({ type: 'file', limit: 10
 
 ---
 
+### `client.me()`
+
+Describes the API key without creating a share. It needs no scope and does not count as an API share. Use it to
+check a key before storing it.
+
+```ts
+const { organization, api_key, limits } = await client.me();
+// organization: { id, name }
+// api_key: { name, environment, scopes, rate_limit_per_minute, expires_at }
+// limits: { max_ttl_hours, max_file_size_mb }
+```
+
+---
+
 ### Low-level file upload
 
 `shareFile()` is built from three calls you can use directly, for example to encrypt in a worker or to retry the
