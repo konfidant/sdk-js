@@ -1,0 +1,14 @@
+.github/dependabot.yml
+  h_8f86904f171102 5,7-17,20,23-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3b1ebf6fb9f1b2f25e1c0693ac7388f616477af4",
+  "prompts": {},
+  "humans": {
+    "h_8f86904f171102": {
+      "author": "msdundar <msdundars@gmail.com>"
+    }
+  }
+}
